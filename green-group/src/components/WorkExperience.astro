@@ -154,12 +154,14 @@ const experience = [
 ];
 ---
 {experience.map((job) => (
-  <li class="scroll-reveal relative pb-12">
-    <span data-dot class="absolute -left-8 top-2 h-3 w-3 -translate-x-1/2 rounded-full bg-link md:-left-12"></span>
-
-    <p class="text-sm text-muted-foreground">{job.dates}</p>
-    <h3 class="font-display text-2xl">{job.role}</h3>
-    <p class="text-base text-muted-foreground">{job.company}</p>
+  <li class="py-6 first:pt-0">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+      <div>
+        <h3 class="font-display text-2xl">{job.role}</h3>
+        <p class="text-base text-muted-foreground">{job.company}</p>
+      </div>
+      <p class="text-sm text-muted-foreground sm:shrink-0">{job.dates}</p>
+    </div>
 
     <div class="mt-10 space-y-12">
       {job.themes.map((theme) => (
@@ -168,10 +170,10 @@ const experience = [
 
           <ul class="mt-4 space-y-6">
             {theme.points.map((p) => (
-              <li class="group/point relative pl-8 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-4 before:bg-link before:transition-all before:duration-300 group-hover/point:before:w-6">
+              <li class="group/point relative pl-8 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-4 before:bg-link before:transition-all before:duration-300 hover:before:w-6">
                 <p class="font-display text-lg leading-snug">{p.lead}</p>
                 <p class="mt-1 max-w-prose text-muted-foreground">{p.detail}</p>
-                {p.tags?.length > 0 && (
+                {(p.tags?.length ?? 0) > 0 && (
                   <ul class="mt-3 flex flex-wrap gap-2" aria-label="Skills and tools">
                     {p.tags.map((tag) => (
                       <li>

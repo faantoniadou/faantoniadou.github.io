@@ -1,0 +1,110 @@
+---
+interface Props {
+  sections: { id: string; label: string }[];
+}
+const { sections } = Astro.props;
+---
+
+<!-- wide screens: numbered rail in the left margin -->
+<nav
+  data-index
+  data-ids={sections.map((s) => s.id).join(",")}
+  aria-label="On this page"
+  class="fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 min-[1400px]:block"
+>
+  <ol class="relative flex flex-col gap-4 pl-6">
+    <span class="absolute left-0 top-1 bottom-1 w-px bg-link/15"></span>
+    {sections.map((s, i) => (
+      <li>
+        <a
+          href={`#${s.id}`}
+          data-link={s.id}
+          class="group relative flex items-baseline gap-3 py-0.5 text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-link"
+        >
+          <span
+            class="absolute -left-6 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-link/30 transition-all duration-300 group-data-[active=true]:scale-[1.8] group-data-[active=true]:bg-link"
+          ></span>
+          <span
+            class="font-display text-sm transition-colors duration-300"
+          >
+            {s.label}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<!-- smaller screens: compact pill, only the current item expands -->
+<nav
+  aria-label="On this page"
+  class="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full border border-border/60 bg-background/80 p-1.5 backdrop-blur min-[1400px]:hidden"
+>
+  {sections.map((s, i) => (
+    <a
+      href={`#${s.id}`}
+      data-link={s.id}
+      class="group rounded-full px-3 py-1.5 font-display text-xs text-muted-foreground transition-all active:scale-95 data-[active=true]:bg-link/15 data-[active=true]:text-link"
+    >
+      <span class="font-display text-sm transition-colors duration-300">{s.label}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-index]");
+
+  if (root) {
+    const ids = root.dataset.ids!.split(",");
+    const links = document.querySelectorAll<HTMLAnchorElement>("[data-link]");
+    let locked = false; // true while a click-triggered scroll is running
+
+    const setActive = (id: string) =>
+      links.forEach((a) => a.setAttribute("data-active", String(a.dataset.link === id)));
+
+    const spy = () => {
+      if (locked) return;
+
+      if (window.scrollY < 40) return setActive(ids[0]);
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) return setActive(ids[ids.length - 1]);
+
+      const line = window.innerHeight * 0.3;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+
+    links.forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = a.dataset.link!;
+        setActive(id); // select immediately
+        locked = true;
+        history.replaceState(null, "", `#${id}`);
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const unlock = () => { locked = false; spy(); };
+        if ("onscrollend" in window) window.addEventListener("scrollend", unlock, { once: true });
+        else setTimeout(unlock, 900);
+      }),
+    );
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { spy(); ticking = false; });
+      },
+      { passive: true },
+    );
+    spy();
+  }
+</script>
