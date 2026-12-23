@@ -8,7 +8,7 @@
 
   const links = [
     { href: "/professional", label: "Professional" },
-    { href: "https://faantoniadou.substack.com/", label: "Case Studies" },
+    { href: "https://faidraan.substack.com/", label: "Case Studies" },
     // { href: "/visual", label: "Visual" },
     // { href: "/personal", label: "Personal" }
   ];
