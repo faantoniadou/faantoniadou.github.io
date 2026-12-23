@@ -60,6 +60,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0(jiti@2.7.0))
+      '@eslint/json':
+        specifier: ^2.1.2
+        version: 2.1.2
       '@eslint/markdown':
         specifier: ^8.0.3
         version: 8.0.3
@@ -90,6 +93,9 @@ importers:
       globals:
         specifier: ^17.14.0
         version: 17.14.0
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
       shadcn-svelte:
         specifier: ^1.7.2
         version: 1.7.2(svelte@5.57.3(@typescript-eslint/types@8.72.1))
@@ -408,6 +414,10 @@ packages:
       eslint:
         optional: true
 
+  '@eslint/json@2.1.2':
+    resolution: {integrity: sha512-PwlV4KEEAD+Yni9wBIFb7/Pv/Hl0QoncfgkrDV5QixenlOFSzuNA9OCq4TXwbQxaII6ouMWSdAxvpvA/frW7OA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
   '@eslint/markdown@8.0.3':
     resolution: {integrity: sha512-rBTSSShrq7e4O+PWfeE4azH4/CWPNrC+VGxBXiW00o3vYVJnznsZiDayj3KC9JztIMVRZxZHn2nrDIUau/4j7A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
@@ -447,6 +457,10 @@ packages:
   '@humanwhocodes/module-importer@1.0.1':
     resolution: {integrity: sha512-bxveV4V8v5Yb4ncFTT3rPSgZBOpCkjfK0y4oVVVJwIuDVBRMDXrPyXRL988i5ap9m9bnyEEjWfm5WkBmtffLfA==}
     engines: {node: '>=12.22'}
+
+  '@humanwhocodes/momoa@3.3.16':
+    resolution: {integrity: sha512-DCWRt3+bpkqufboz3ITteXTTK/O59SZ9g+j3uuzhgcS7gk5QzWVN38ghNpXfwRJmyG3JIpBwR2sonTlgw7fE+A==}
+    engines: {node: '>=18'}
 
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
@@ -3519,6 +3533,13 @@ snapshots:
     optionalDependencies:
       eslint: 10.14.0(jiti@2.7.0)
 
+  '@eslint/json@2.1.2':
+    dependencies:
+      '@eslint/core': 1.2.1
+      '@eslint/plugin-kit': 0.7.3
+      '@humanwhocodes/momoa': 3.3.16
+      natural-compare: 1.4.0
+
   '@eslint/markdown@8.0.3':
     dependencies:
       '@eslint/core': 1.2.1
@@ -3568,6 +3589,8 @@ snapshots:
   '@humanfs/types@0.15.0': {}
 
   '@humanwhocodes/module-importer@1.0.1': {}
+
+  '@humanwhocodes/momoa@3.3.16': {}
 
   '@humanwhocodes/retry@0.4.3': {}
 
