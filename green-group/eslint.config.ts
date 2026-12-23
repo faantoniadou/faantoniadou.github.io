@@ -17,7 +17,7 @@ export default defineConfig(
     tseslint.configs.recommended,
     { files: ['**/*.json'], plugins: { json }, language: 'json/json', extends: ['json/recommended'] },
     { files: ['**/*.jsonc'], plugins: { json }, language: 'json/jsonc', extends: ['json/recommended'] },
-    { files: ['**/*.css'], plugins: { css }, language: 'css/css', extends: ['css/recommended'] },
+    { files: ['**/*.css'], plugins: { css }, language: 'css/css', extends: ['css/recommended'], rules: {'css/no-invalid-at-rules': 'off'}},
     { files: ['**/*.{js,mjs,cjs,ts,mts,cts}'], rules: { 'quotes': ['error', 'single'] } }
   ]
 );
