@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const caseStudies = defineCollection({
-	loader: glob({ base: "./src/content/case-studies", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: './src/content/case-studies', pattern: '**/*.{md,mdx}' }),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -26,4 +26,4 @@ const caseStudies = defineCollection({
 		}),
 });
 
-export const collections = { "case-studies": caseStudies };
+export const collections = { 'case-studies': caseStudies };

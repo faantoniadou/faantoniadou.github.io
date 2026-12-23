@@ -68,12 +68,12 @@ export async function makeDisplacementUrl(o: MapOptions): Promise<string> {
     }
   }
 
-  const canvas = document.createElement("canvas");
+  const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
-  canvas.getContext("2d")!.putImageData(new ImageData(data, W, H), 0, 0);
-  const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
-  if (!blob) throw new Error("Could not encode displacement map");
+  canvas.getContext('2d')!.putImageData(new ImageData(data, W, H), 0, 0);
+  const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+  if (!blob) throw new Error('Could not encode displacement map');
   return URL.createObjectURL(blob);
 }
 
@@ -96,13 +96,13 @@ export function buildFilterSvg({ id, mapUrl, width, height, scale, aberration, f
 
   const body =
     aberration <= 0
-      ? displace(scale, "rgb")
-      : `${displace(scale + aberration, "dr")}
-  ${channel("dr", "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", "red")}
-  ${displace(scale, "dg")}
-  ${channel("dg", "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0", "green")}
-  ${displace(Math.max(0, scale - aberration), "db")}
-  ${channel("db", "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0", "blue")}
+      ? displace(scale, 'rgb')
+      : `${displace(scale + aberration, 'dr')}
+  ${channel('dr', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'red')}
+  ${displace(scale, 'dg')}
+  ${channel('dg', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'green')}
+  ${displace(Math.max(0, scale - aberration), 'db')}
+  ${channel('db', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'blue')}
   <feBlend in="red" in2="green" mode="screen" result="rg"/>
   <feBlend in="rg" in2="blue" mode="screen" result="rgb"/>`;
 
