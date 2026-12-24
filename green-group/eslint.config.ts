@@ -4,9 +4,8 @@ import tseslint from 'typescript-eslint';
 import json from '@eslint/json';
 import css from '@eslint/css';
 import { defineConfig, globalIgnores } from 'eslint/config';
-// only allow single quotes in all files
+import eslintPluginAstro from 'eslint-plugin-astro'
 
-// exclude .astro/content.d.ts from linting because it is auto-generated and will be overwritten on every build
 export default defineConfig(
   globalIgnores([
     '.astro/*',
@@ -18,7 +17,9 @@ export default defineConfig(
     { files: ['**/*.json'], plugins: { json }, language: 'json/json', extends: ['json/recommended'] },
     { files: ['**/*.jsonc'], plugins: { json }, language: 'json/jsonc', extends: ['json/recommended'] },
     { files: ['**/*.css'], plugins: { css }, language: 'css/css', extends: ['css/recommended'], rules: {'css/no-invalid-at-rules': 'off'}},
-    { files: ['**/*.{js,mjs,cjs,ts,mts,cts}'], rules: { 'quotes': ['error', 'single'] } }
+    { files: ['**/*.{js,mjs,cjs,ts,mts,cts}'], rules: { 'quotes': ['error', 'single'] } },
+    ...eslintPluginAstro.configs.recommended,
+    { files: ['**/*.astro'], rules: { 'quotes': ['error', 'single'] } },
   ]
 );
 

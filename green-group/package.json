@@ -40,6 +40,8 @@
     "bits-ui": "^2.20.3",
     "cn": "^0.5.1",
     "eslint": "^10.14.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.14.0",
     "jiti": "^2.7.0",

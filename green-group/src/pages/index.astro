@@ -1,7 +1,7 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Base from '../layouts/Base.astro';
-import { Icon } from "astro-icon/components";
+import { Icon } from 'astro-icon/components';
 
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { SOCIALS } from '../consts';
@@ -11,10 +11,10 @@ import '../styles/global.css';
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={SOCIAL_IMAGE} />
 	</head>
 	<body>
-		<Base title="About | Faidra Antoniadou">
+		<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
 			<section class="flex min-h-[20vh] flex-col gap-8 md:flex-row md:items-center md:gap-14">
 
 				<!-- Social icons: a column on the left (a row above the text on mobile) -->

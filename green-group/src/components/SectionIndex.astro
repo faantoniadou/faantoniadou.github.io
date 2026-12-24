@@ -8,13 +8,13 @@ const { sections } = Astro.props;
 <!-- wide screens: numbered rail in the left margin -->
 <nav
   data-index
-  data-ids={sections.map((s) => s.id).join(",")}
+  data-ids={sections.map((s) => s.id).join(',')}
   aria-label="On this page"
   class="fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 min-[1400px]:block"
 >
   <ol class="relative flex flex-col gap-4 pl-6">
     <span class="absolute left-0 top-1 bottom-1 w-px bg-link/15"></span>
-    {sections.map((s, i) => (
+    {sections.map((s) => (
       <li>
         <a
           href={`#${s.id}`}
@@ -40,7 +40,7 @@ const { sections } = Astro.props;
   aria-label="On this page"
   class="fixed bottom-15 left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full border border-border/60 bg-background/60 p-1.5 backdrop-blur min-[1400px]:hidden"
 >
-  {sections.map((s, i) => (
+  {sections.map((s) => (
     <a
       href={`#${s.id}`}
       data-link={s.id}
@@ -52,15 +52,15 @@ const { sections } = Astro.props;
 </nav>
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-index]");
+  const root = document.querySelector<HTMLElement>('[data-index]');
 
   if (root) {
-    const ids = root.dataset.ids!.split(",");
-    const links = document.querySelectorAll<HTMLAnchorElement>("[data-link]");
+    const ids = root.dataset.ids!.split(',');
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-link]');
     let locked = false; // true while a click-triggered scroll is running
 
     const setActive = (id: string) =>
-      links.forEach((a) => a.setAttribute("data-active", String(a.dataset.link === id)));
+      links.forEach((a) => a.setAttribute('data-active', String(a.dataset.link === id)));
 
     const spy = () => {
       if (locked) return;
@@ -81,23 +81,23 @@ const { sections } = Astro.props;
     };
 
     links.forEach((a) =>
-      a.addEventListener("click", (e) => {
+      a.addEventListener('click', (e) => {
         e.preventDefault();
         const id = a.dataset.link!;
         setActive(id); // select immediately
         locked = true;
-        history.replaceState(null, "", `#${id}`);
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, '', `#${id}`);
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
         const unlock = () => { locked = false; spy(); };
-        if ("onscrollend" in window) window.addEventListener("scrollend", unlock, { once: true });
+        if ('onscrollend' in window) window.addEventListener('scrollend', unlock, { once: true });
         else setTimeout(unlock, 900);
       }),
     );
 
     let ticking = false;
     window.addEventListener(
-      "scroll",
+      'scroll',
       () => {
         if (ticking) return;
         ticking = true;

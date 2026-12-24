@@ -1,9 +1,9 @@
 ---
-import { Icon } from "astro-icon/components";
+import { Icon } from 'astro-icon/components';
 import { SOCIALS } from '../consts';
 
 const today = new Date();
-const iconSize = 24;
+const iconSize = 5;
 ---
 
 <footer
@@ -13,13 +13,13 @@ const iconSize = 24;
 
 	<div class="flex items-center gap-6">
 		<a>
-			{SOCIALS.map((s, i) => (
+			{SOCIALS.map((s) => (
 				<a
 					href={s.href}
 					aria-label={s.label}
 					class="block text-muted-foreground hover:text-link"
 				>
-					<Icon name={s.icon} class="h-5 w-5" />
+					<Icon name={s.icon} class=`h-${iconSize} w-${iconSize}` />
 				</a>
 			))}
 		</a>
