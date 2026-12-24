@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = 'Faidra Antoniadou | Software Engineer & Design Enthusiast';
 export const SITE_DESCRIPTION = 'Official portfolio and professional website of Faidra Antoniadou';
-export const SOCIAL_IMAGE = null; // Replace with the path
+export const SOCIAL_IMAGE = undefined; // Replace with the path
 
 export const SOCIALS = [
   { href: 'https://github.com/faantoniadou', label: 'GitHub', icon: 'simple-icons:github' },
