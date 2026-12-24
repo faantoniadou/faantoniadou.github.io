@@ -30,6 +30,19 @@ const currentPath = Astro.url.pathname;
     />
 
     <title>{title}</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Faidra Antoniadou",
+        "url": "https://fa-an.com/",
+        "jobTitle": "Software Engineer",
+        "sameAs": [
+          "https://www.linkedin.com/in/faidra-antoniadou/",
+          "https://github.com/faantoniadou/"
+        ]
+      }
+    </script>
   </head>
   <body class="flex flex-col min-h-screen bg-background text-foreground antialiased">
     <Navbar client:load currentPath={currentPath} />
