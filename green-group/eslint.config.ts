@@ -9,7 +9,9 @@ import eslintPluginAstro from 'eslint-plugin-astro'
 export default defineConfig(
   globalIgnores([
     '.astro/*',
-    '../.gitignore'
+    '../.gitignore',
+    'dist/',
+    '_astro/',
   ]),
   [
     { files: ['**/*.{js,mjs,cjs,ts,mts,cts}'], plugins: { js }, extends: ['js/recommended'], languageOptions: { globals: globals.browser } },
@@ -22,8 +24,5 @@ export default defineConfig(
     { files: ['**/*.astro'], rules: { 'quotes': ['error', 'single'] } },
   ]
 );
-
-
-// globalIgnores: ['.astro/content.d.ts']
 
 
