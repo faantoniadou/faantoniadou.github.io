@@ -1,7 +1,7 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Faidra Antoniadou | Software Engineer & Design Enthusiast';
+export const SITE_TITLE = 'Faidra Antoniadou';
 export const SITE_DESCRIPTION = 'Official portfolio and professional website of Faidra Antoniadou';
 export const SOCIAL_IMAGE = undefined; // Replace with the path
 
