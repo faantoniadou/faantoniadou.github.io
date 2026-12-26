@@ -1,8 +1,9 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Base from '../layouts/Base.astro';
-import { Icon } from 'astro-icon/components';
+import Writing from '../components/Writing.astro';
 
+import { Icon } from 'astro-icon/components';
 import { SITE_DESCRIPTION, SITE_TITLE, SOCIAL_IMAGE } from '../consts';
 import { SOCIALS } from '../consts';
 import '../styles/global.css';
@@ -15,10 +16,9 @@ import '../styles/global.css';
 	</head>
 	<body>
 		<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-			<section class="flex min-h-[20vh] flex-col gap-8 md:flex-row md:items-center md:gap-14">
-
+			<section class="grid gap-x-14 gap-y-8 md:grid-cols-[auto_1fr]">
 				<!-- Social icons: a column on the left (a row above the text on mobile) -->
-				<ul class="flex gap-8 md:flex-col">
+				<ul class="flex gap-8 md:flex-col md:self-center">
 					{SOCIALS.map((s, i) => (
 						<li class="reveal" style={`--i:${i + 1}`}>
 							<a
@@ -31,29 +31,35 @@ import '../styles/global.css';
 						</li>
 					))}
 				</ul>
-
-			<div class="flex flex-col gap-6">
-				<h1 
-					class="reveal font-display text-[clamp(3rem,4vw,9rem)] leading-[0.95]"
-					style="--i:0"
-				>
-					Faidra Antoniadou
-				</h1>
-				<p class="reveal max-w-md text-2xl text-muted-foreground mb-10" style="--i:1">
-					I design and build products that put people first.
-				</p>
-				<a
-					href="/professional"
-					class="reveal group inline-flex w-fit items-center gap-3 border border-link px-6 py-3 font-display text-xl transition-colors duration-300 hover:bg-link hover:text-background active:bg-foreground active:text-background focus-visible:bg-foreground focus-visible:text-link"
-					style="--i:2"
-				>
-					See my work
-					<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1">
-						<Icon name="lucide:arrow-right" class="h-5 w-5" />
-					</span>
-				</a>
-			</div>
-		</section>
+		
+				<!-- Intro -->
+				<div class="flex flex-col gap-6 md:min-h-[20vh] md:justify-center">
+					<h1
+						class="reveal font-display text-[clamp(3rem,4vw,9rem)] leading-[0.95]"
+						style="--i:0"
+					>
+						Faidra Antoniadou
+					</h1>
+					<p class="reveal mb-10 max-w-md text-2xl text-muted-foreground" style="--i:1">
+						I design and build products that put people first.
+					</p>
+					<a
+						href="/professional"
+						class="reveal group inline-flex w-fit items-center gap-3 border border-link px-6 py-3 font-display text-xl transition-colors duration-300 hover:bg-link hover:text-background active:bg-foreground active:text-background focus-visible:bg-foreground focus-visible:text-link"
+						style="--i:2"
+					>
+						See my work
+						<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1">
+							<Icon name="lucide:arrow-right" class="h-5 w-5" />
+						</span>
+					</a>
+				</div>
+		
+				<!-- Writing: second row, same column as the intro -->
+				<div class="reveal mt-12 md:col-start-2 md:mt-24" style="--i:3">
+					<Writing limit={3}/>
+				</div>
+			</section>
 		</Base>
 	</body>
 </html>
