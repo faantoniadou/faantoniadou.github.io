@@ -1,0 +1,88 @@
+---
+import { XMLParser } from 'fast-xml-parser';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  limit?: number;
+}
+
+interface FeedItem {
+  title: string;
+  link: string;
+  pubDate: string;
+  description?: string;
+}
+
+const { limit = 6 } = Astro.props;
+
+const FEED = 'https://faidraan.substack.com/feed'; // change this
+const HOME = 'https://faidraan.substack.com';
+
+type Post = { title: string; link: string; date: Date; blurb?: string };
+
+async function getPosts(): Promise<Post[]> {
+  try {
+    const res = await fetch(FEED, { headers: { 'User-Agent': 'Mozilla/5.0 (portfolio build)' } });
+    if (!res.ok) throw new Error(`Feed returned ${res.status}`);
+
+    const xml = new XMLParser({ ignoreAttributes: false }).parse(await res.text());
+    const items: FeedItem[] = [xml.rss.channel.item].flat().filter(Boolean);
+
+    // eslint-disable-next-line quotes
+    const decodeApostrophes = (str: string) => str.replace(/&#8217;/g, "'");
+
+    return items.map((i) => ({
+      title: decodeApostrophes(String(i.title)),
+      link: String(i.link),
+      date: new Date(i.pubDate),
+      blurb: i.description ? decodeApostrophes(String(i.description)) : undefined,
+    }));
+  } catch (err) {
+    console.warn('Could not load the Substack feed:', err);
+    return []; // the build keeps going, and the fallback below shows
+  }
+}
+
+const posts = (await getPosts()).slice(0, limit);
+---
+
+<section id="writing">
+  <h2 class="font-display text-xl italic">
+    Writing
+  </h2>
+
+  {posts.length > 0 ? (
+    <ul class="divide-y divide-border/60">
+      {posts.map((p) => (
+        <li>
+          <a
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group grid w-full gap-1 py-6 sm:grid-cols-[1fr_auto] sm:gap-8"
+          >
+            <div>
+              <h3 class="font-display text-md leading-snug">
+                <span class="title-line">{p.title}</span>
+                <span
+                  aria-hidden="true"
+                  class="ml-1 inline-block text-link opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                >
+                  <Icon name="lucide:arrow-up-right" class="h-4 w-4" />
+                </span>
+              </h3>
+
+            </div>
+            <time datetime={p.date.toISOString()} class="pt-1 text-sm text-muted-foreground">
+              {p.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="mt-6 text-muted-foreground">
+      Read my writing on <a href={HOME} class="link-underline text-foreground">Substack</a>.
+    </p>
+  )}
+</section>
