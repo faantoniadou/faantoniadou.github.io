@@ -6,11 +6,11 @@ interface Props {
   limit?: number;
 }
 
-interface Post {
+interface FeedItem {
   title: string;
   link: string;
-  date: Date;
-  blurb?: string;
+  pubDate: string;
+  description?: string;
 }
 
 const { limit = 6 } = Astro.props;
@@ -26,12 +26,12 @@ async function getPosts(): Promise<Post[]> {
     if (!res.ok) throw new Error(`Feed returned ${res.status}`);
 
     const xml = new XMLParser({ ignoreAttributes: false }).parse(await res.text());
-    const items = [xml.rss.channel.item].flat().filter(Boolean);
+    const items: FeedItem[] = [xml.rss.channel.item].flat().filter(Boolean);
 
     // eslint-disable-next-line quotes
     const decodeApostrophes = (str: string) => str.replace(/&#8217;/g, "'");
 
-    return items.map((i: any) => ({
+    return items.map((i) => ({
       title: decodeApostrophes(String(i.title)),
       link: String(i.link),
       date: new Date(i.pubDate),
